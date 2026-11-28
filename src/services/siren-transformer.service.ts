@@ -127,6 +127,13 @@ export const buildSirenData = (
 };
 
 export const exportSirenData = (editor: any, settings: any): [string, any] => {
+	if (settings.totalRows > 32) {
+		throw {
+			customMessage:
+				"Standard carcols.meta sequencers support only 32 rows. Reduce Total of rows to 32 or fewer before exporting. Your extended pattern remains available in the editor.",
+		};
+	}
+
 	const fullFile = JSON.parse(JSON.stringify(editor.uploadedFile));
 
 	const lights = editor.lights;
@@ -183,12 +190,6 @@ export const exportSirenData = (editor: any, settings: any): [string, any] => {
 			if (light?.color === "none" && sequencer[columnIndex].includes("1"))
 				continue;
 
-			// createNestedKeys(
-			// 	columnData,
-			// 	["rotation", "delta", "$", "value"],
-			// 	-1,
-			// 	`@column${columnIndex + 1}`
-			// );
 			createNestedKeys(
 				columnData,
 				["flashiness", "delta", "$", "value"],
@@ -220,7 +221,6 @@ export const exportSirenData = (editor: any, settings: any): [string, any] => {
 				`@column${columnIndex + 1}`,
 			);
 
-			// columnData.rotation.delta.$.value = light.direction ?? DeltaEnum.FRONT.delta;
 			columnData.flashiness.delta.$.value =
 				light.direction ?? DeltaEnum.FRONT.delta;
 			columnData.flashiness.multiples.$.value = light.multiples;
