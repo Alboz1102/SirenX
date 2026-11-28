@@ -42,9 +42,8 @@ export const settingsConfig: Record<string, SettingDeclaration> = {
 	},
 	totalRows: {
 		label: "Total of rows",
-		description: "This is the total rows of the editor. Default is 32.",
-		negativeEffect: "If different than 32, you won't be able to export files.",
-		attributes: { type: "range", min: 1, max: 100 },
+		description: "This is the total rows of the editor. You can use up to 256 rows. Standard carcols.meta export supports a maximum of 32 rows.",
+		attributes: { type: "range", min: 1, max: 256 },
 		type: "number",
 		defaultValue: 32,
 	},
