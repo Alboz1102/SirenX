@@ -54,30 +54,35 @@ export default function EditorGrid({
 				))}
 			</div>
 
-			{editorRows.map((_, rowIndex) => (
-				<div
-					id={`light-row-${rowIndex}`}
-					className={twMerge(
-						"light-row",
-						"flex w-[inherit] gap-x-1 rounded-lg px-1",
-						rowIndex === currentRow && "bg-white/10",
-					)}
-					// biome-ignore lint/suspicious/noArrayIndexKey: indexes are stable in this context
-					key={`light-row-${rowIndex}`}
-				>
-					<Suspense
-						fallback={
-							<div className="h-5 w-full animate-pulse bg-slate-800/30" />
-						}
+			<div
+				className="max-h-[65vh] overflow-y-auto overscroll-contain pr-1"
+				aria-label="Siren pattern rows"
+			>
+				{editorRows.map((_, rowIndex) => (
+					<div
+						id={`light-row-${rowIndex}`}
+						className={twMerge(
+							"light-row",
+							"flex w-[inherit] gap-x-1 rounded-lg px-1",
+							rowIndex === currentRow && "bg-white/10",
+						)}
+						// biome-ignore lint/suspicious/noArrayIndexKey: indexes are stable in this context
+						key={`light-row-${rowIndex}`}
 					>
-						<LightGroup
-							rowIndex={rowIndex}
-							columns={editorColumns}
-							currentRow={currentRow}
-						/>
-					</Suspense>
-				</div>
-			))}
+						<Suspense
+							fallback={
+								<div className="h-5 w-full animate-pulse bg-slate-800/30" />
+							}
+						>
+							<LightGroup
+								rowIndex={rowIndex}
+								columns={editorColumns}
+								currentRow={currentRow}
+							/>
+						</Suspense>
+					</div>
+				))}
+			</div>
 		</div>
 	);
 }
